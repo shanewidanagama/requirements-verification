@@ -1,0 +1,99 @@
+{
+  "id": "canada_bank",
+  "version": "2026.1",
+  "jurisdiction": "Canada",
+  "description": "Engineering-oriented requirements checks for Canadian banking software. This is not legal advice.",
+  "references": [
+    {
+      "id": "OSFI-B13",
+      "title": "OSFI Guideline B-13 Technology and Cyber Risk Management",
+      "url": "https://www.osfi-bsif.gc.ca/"
+    },
+    {
+      "id": "OSFI-B10",
+      "title": "OSFI Guideline B-10 Third-Party Risk Management",
+      "url": "https://www.osfi-bsif.gc.ca/"
+    },
+    {
+      "id": "PIPEDA",
+      "title": "Personal Information Protection and Electronic Documents Act principles",
+      "url": "https://www.priv.gc.ca/"
+    },
+    {
+      "id": "FCAC-COMPLAINTS",
+      "title": "FCAC complaint-handling expectations for banks",
+      "url": "https://www.canada.ca/en/financial-consumer-agency.html"
+    },
+    {
+      "id": "FINTRAC",
+      "title": "FINTRAC AML compliance obligations",
+      "url": "https://fintrac-canafe.canada.ca/"
+    }
+  ],
+  "controls": [
+    {
+      "id": "OSFI_B13_ACCESS_CONTROL",
+      "name": "Strong access control for sensitive banking functions",
+      "mandatory": true,
+      "severity": "high",
+      "keywords": ["auth", "authenticate", "authorization", "access", "mfa", "login", "entitlement", "password", "credential"],
+      "evidence_term_groups": [["mfa", "multi-factor", "step-up", "strong authentication"], ["audit", "log", "correlation"]]
+    },
+    {
+      "id": "OSFI_B13_CYBER_LOGGING",
+      "name": "Cyber event logging and incident traceability",
+      "mandatory": true,
+      "severity": "high",
+      "keywords": ["incident", "cyber", "security", "fraud", "threat", "vulnerability"],
+      "evidence_term_groups": [["log", "logged", "logs", "audit", "event", "events"], ["alert", "monitor", "monitoring", "detect", "detected", "incident"]]
+    },
+    {
+      "id": "PIPEDA_PRIVACY",
+      "name": "Personal information minimization and consent",
+      "mandatory": true,
+      "severity": "high",
+      "keywords": ["privacy", "personal information", "pii", "customer data", "consent", "retention", "delete", "mask"],
+      "evidence_term_groups": [["consent", "purpose", "lawful"], ["minimize", "mask", "masked", "redact", "retain", "retained", "retention", "delete", "deleted"]]
+    },
+    {
+      "id": "OSFI_B10_THIRD_PARTY",
+      "name": "Third-party and outsourcing risk controls",
+      "mandatory": false,
+      "severity": "medium",
+      "keywords": ["vendor", "third party", "outsourcing", "supplier", "service provider", "cloud"],
+      "evidence_term_groups": [["sla", "contract", "risk assessment", "exit"], ["monitor", "attestation", "audit"]]
+    },
+    {
+      "id": "FCAC_COMPLAINT_HANDLING",
+      "name": "Customer complaint handling and traceability",
+      "mandatory": false,
+      "severity": "medium",
+      "keywords": ["complaint", "escalation", "ombudsman", "customer issue", "dispute"],
+      "evidence_term_groups": [["acknowledge", "response", "resolve", "escalate"], ["timestamp", "case", "record", "history"]]
+    },
+    {
+      "id": "FINTRAC_AML_KYC",
+      "name": "AML and customer verification controls",
+      "mandatory": false,
+      "severity": "high",
+      "keywords": ["aml", "kyc", "sanctions", "beneficial owner", "suspicious", "large cash", "identity verification"],
+      "evidence_term_groups": [["verify", "screen", "monitor"], ["record", "report", "retain"]]
+    },
+    {
+      "id": "PAYMENT_CARD_PROTECTION",
+      "name": "Payment card data protection",
+      "mandatory": false,
+      "severity": "high",
+      "keywords": ["credit card", "cardholder", "pan", "cvv", "payment card"],
+      "evidence_term_groups": [["token", "mask", "encrypt"], ["do not store", "redact", "vault"]]
+    },
+    {
+      "id": "OPERATIONAL_RESILIENCE",
+      "name": "Operational resilience and recovery behavior",
+      "mandatory": true,
+      "severity": "medium",
+      "keywords": ["availability", "resilience", "recovery", "backup", "failover", "outage", "rto", "rpo"],
+      "evidence_term_groups": [["rto", "rpo", "recover", "failover"], ["test", "exercise", "monitor"]]
+    }
+  ]
+}

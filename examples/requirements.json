@@ -1,0 +1,61 @@
+{
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Step-up authentication for high-risk payments",
+      "description": "Customers must complete multi-factor authentication before sending an Interac e-Transfer when the fraud risk score is high.",
+      "acceptance_criteria": [
+        "Step-up MFA is required before payment submission when the risk score is high.",
+        "The authentication decision is logged with customer ID, payment ID, and correlation ID.",
+        "Fraud monitoring emits an alert when repeated high-risk authentication failures are detected."
+      ],
+      "priority": "high",
+      "metadata": {
+        "system": "payments",
+        "regulatory_domain": ["osfi_b13"]
+      }
+    },
+    {
+      "id": "REQ-002",
+      "title": "Complaint acknowledgement record",
+      "description": "The bank must acknowledge customer complaints and keep a complete case history for audit review.",
+      "acceptance_criteria": [
+        "Complaint acknowledgement timestamp is stored in the case history.",
+        "Escalation and resolution events are retained with agent ID."
+      ],
+      "priority": "medium",
+      "metadata": {
+        "system": "complaints",
+        "regulatory_domain": ["fcac"]
+      }
+    },
+    {
+      "id": "REQ-003",
+      "title": "Privacy consent and retention controls",
+      "description": "Customer personal information is collected only for stated onboarding purposes with consent and is masked in operational logs.",
+      "acceptance_criteria": [
+        "Consent purpose is recorded before customer data is stored.",
+        "Personal information is masked in logs and deleted after the configured retention period."
+      ],
+      "priority": "high",
+      "metadata": {
+        "system": "onboarding",
+        "regulatory_domain": ["privacy", "pipeda"]
+      }
+    },
+    {
+      "id": "REQ-004",
+      "title": "Payments recovery objective",
+      "description": "The payments service must recover from regional outage using tested failover runbooks.",
+      "acceptance_criteria": [
+        "Failover test proves RTO under 60 minutes and RPO under 5 minutes.",
+        "Recovery monitoring records test result and alerts support staff on failure."
+      ],
+      "priority": "high",
+      "metadata": {
+        "system": "payments",
+        "regulatory_domain": ["operational_resilience"]
+      }
+    }
+  ]
+}

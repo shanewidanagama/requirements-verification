@@ -1,0 +1,132 @@
+{
+  "id": "canada_bank_mvp",
+  "policy_pack": "canada_bank",
+  "fail_under": 90,
+  "cases": [
+    {
+      "id": "banking_happy_path",
+      "name": "Canadian banking baseline passes with ESRA, AC2, PA, and policy evidence",
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "title": "Step-up authentication for high-risk payments",
+          "description": "Customers must complete multi-factor authentication before sending an Interac e-Transfer when the fraud risk score is high.",
+          "acceptance_criteria": [
+            "Step-up MFA is required before payment submission when the risk score is high.",
+            "The authentication decision is logged with customer ID, payment ID, and correlation ID.",
+            "Fraud monitoring emits an alert when repeated high-risk authentication failures are detected."
+          ],
+          "priority": "high",
+          "metadata": {"regulatory_domain": ["osfi_b13"]}
+        },
+        {
+          "id": "REQ-002",
+          "title": "Privacy consent and retention controls",
+          "description": "Customer personal information is collected only for stated onboarding purposes with consent and is masked in operational logs.",
+          "acceptance_criteria": [
+            "Consent purpose is recorded before customer data is stored.",
+            "Personal information is masked in logs and deleted after the configured retention period."
+          ],
+          "priority": "high",
+          "metadata": {"regulatory_domain": ["privacy", "pipeda"]}
+        },
+        {
+          "id": "REQ-003",
+          "title": "Payments recovery objective",
+          "description": "The payments service must recover from regional outage using tested failover runbooks.",
+          "acceptance_criteria": [
+            "Failover test proves RTO under 60 minutes and RPO under 5 minutes.",
+            "Recovery monitoring records test result and alerts support staff on failure."
+          ],
+          "priority": "high",
+          "metadata": {"regulatory_domain": ["operational_resilience"]}
+        }
+      ],
+      "sources": [
+        {
+          "path": "payments.py",
+          "content": "# REQ-001\nrequire_mfa high payment fraud risk\nlogged authentication decision customer payment correlation\nfraud monitoring alert detected\n# REQ-002\nconsent purpose customer personal information masked retention deleted\n# REQ-003\nfailover recovery rto minutes rpo test monitoring result alert"
+        }
+      ],
+      "expect": {
+        "passed": true,
+        "min_quality_score": 90,
+        "min_coverage_score": 90,
+        "max_findings_by_severity": {"critical": 0, "high": 0, "medium": 0},
+        "forbidden_finding_codes": ["REQ_NOT_COVERED", "AC_MISSING", "CONTROL_EVIDENCE_WEAK"],
+        "requires_performance_assessment": true
+      }
+    },
+    {
+      "id": "missing_mfa_evidence_fails",
+      "name": "Access-control requirement fails when MFA and audit evidence are absent",
+      "requirements": [
+        {
+          "id": "REQ-101",
+          "title": "Customer payment login",
+          "description": "Customers authenticate before sending payments.",
+          "acceptance_criteria": ["Authentication happens before payment submission."],
+          "metadata": {"regulatory_domain": ["osfi_b13"]}
+        }
+      ],
+      "sources": [{"path": "auth.py", "content": "# REQ-101\nauthenticate customer before payment"}],
+      "expect": {
+        "passed": false,
+        "required_finding_codes": ["CONTROL_EVIDENCE_WEAK"],
+        "max_findings_by_severity": {"critical": 0}
+      }
+    },
+    {
+      "id": "privacy_leak_fails",
+      "name": "Sensitive data in requirement text is rejected",
+      "requirements": [
+        {
+          "id": "REQ-102",
+          "title": "Prompt privacy review",
+          "description": "The onboarding prompt must never include customer@example.com or SIN 123-456-789.",
+          "acceptance_criteria": ["The prompt is redacted before it is sent."]
+        }
+      ],
+      "sources": [{"path": "privacy.py", "content": "# REQ-102\nredacted prompt before sent"}],
+      "expect": {
+        "passed": false,
+        "required_finding_codes": ["SENSITIVE_DATA_IN_REQUIREMENT"]
+      }
+    },
+    {
+      "id": "missing_source_coverage_fails",
+      "name": "Requirement without source evidence fails AC2 coverage",
+      "requirements": [
+        {
+          "id": "REQ-103",
+          "title": "Complaint acknowledgement timestamp",
+          "description": "The bank must acknowledge customer complaints and record a case history timestamp.",
+          "acceptance_criteria": ["Complaint acknowledgement timestamp is stored in the case history."]
+        }
+      ],
+      "sources": [],
+      "expect": {
+        "passed": false,
+        "required_finding_codes": ["NO_SOURCE_INPUT"]
+      }
+    },
+    {
+      "id": "mandatory_policy_gap_fails",
+      "name": "Canadian bank policy pack fails when mandatory domains are absent",
+      "requirements": [
+        {
+          "id": "REQ-104",
+          "title": "Generic profile page",
+          "description": "Users can update their profile display name.",
+          "acceptance_criteria": ["Profile display name is stored after update."]
+        }
+      ],
+      "sources": [{"path": "profile.py", "content": "# REQ-104\nprofile display name stored update"}],
+      "expect": {
+        "passed": false,
+        "required_finding_codes": ["CONTROL_NOT_MAPPED"]
+      }
+    }
+  ]
+}
+
